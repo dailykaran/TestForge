@@ -155,7 +155,7 @@ The dialog provides a provider toggle:
 - **Gemini**
 - **Claude**
 
-Changing the provider selects the first model in that provider's model list. The model list includes the model IDs currently configured in the dialog, including Gemini 4 Argon and recent Claude entries. A custom model-ID option is also available for provider model IDs not listed in the UI.
+Changing the provider selects the first model in that provider's model list. The Gemini list includes Gemini 4 Carbon, Neon, and Hydrogen; the Claude list includes the recent Claude entries. A custom model-ID option is also available for provider model IDs not listed in the UI.
 
 The initial provider and model are derived from the persisted Settings judge model:
 
@@ -298,7 +298,7 @@ For a normal run, the script:
 10. Captures each score, threshold, pass/fail status, and reason.
 11. Continues to the next metric if one metric fails.
 12. Calculates the average score across scored metrics.
-13. Sets the overall result to passed only when there is at least one scored metric and every scored metric passes.
+13. Sets the overall result to passed only when every requested metric produces a score and every scored metric passes; skipped or errored metrics make the overall result fail.
 
 The `LLMTestCase` has this shape:
 
@@ -601,7 +601,7 @@ python eval/run_eval.py `
 python eval/run_eval.py `
   --file .\samples\login-test-case.md `
   --provider claude `
-  --model claude-sonnet-4-5 `
+  --model claude-sonnet-5-5 `
   --metrics completeness,answer_relevancy `
   --input-text "Verify that a registered user can log in and reach the Dashboard."
 ```

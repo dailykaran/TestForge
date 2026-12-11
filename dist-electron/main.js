@@ -892,11 +892,11 @@ function logGeminiInteraction(type, data) {
 * Generates test cases using Google's Gemini API (called from main process)
 * @param actions - Array of recorded user actions
 * @param screenshots - Array of base64-encoded screenshot strings
-* @param modelName - Model to use (default: gemini-2.5-flash)
+* @param modelName - Model to use (default: gemini-3.8-flash)
 * @param promptMode - Prompt variant to use: 'detailed' for comprehensive, 'simple' for lightweight (default: 'detailed')
 * @returns Promise resolving to generated test cases as string
 */
-async function generateTestCasesWithGemini(actions, screenshots, modelName = "gemini-2.5-flash", promptMode = "detailed", contextPrompt) {
+async function generateTestCasesWithGemini(actions, screenshots, modelName = "gemini-3.8-flash", promptMode = "detailed", contextPrompt) {
 	try {
 		const apiKey = await getGeminiApiKey();
 		if (!apiKey?.trim()) throw new Error("Gemini API key not found. Please configure it in Settings.");
@@ -953,10 +953,10 @@ function formatActionsToText(actions) {
 * Generates test cases using Claude API (called from main process)
 * @param actions - Array of recorded user actions
 * @param screenshots - Array of base64-encoded screenshot strings
-* @param modelName - Model to use (default: claude-3-5-sonnet-20241022)
+* @param modelName - Model to use (default: claude-sonnet-5-5)
 * @returns Promise resolving to generated test cases as string
 */
-async function generateTestCasesWithClaude(actions, screenshots, modelName = "claude-3-5-sonnet-20241022", contextPrompt) {
+async function generateTestCasesWithClaude(actions, screenshots, modelName = "claude-sonnet-5-5", contextPrompt) {
 	try {
 		const apiKey = await getClaudeApiKey();
 		if (!apiKey?.trim()) throw new Error("Claude API key not found. Please configure it in Settings.");

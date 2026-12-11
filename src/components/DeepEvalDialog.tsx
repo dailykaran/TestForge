@@ -16,21 +16,29 @@ const METRICS: Array<{ id: string; label: string; needs?: 'context' | 'summary' 
   { id: 'contextual_relevancy', label: 'Contextual relevancy', needs: 'context' },
 ];
 
+const RETIRED_GEMINI_MODELS = new Set([
+  'gemini-4-argon',
+  'gemini-2.0-flash',
+  'gemini-2.5-flash',
+  'gemini-3.5-flash',
+  'gemini-3.5-flash-lite',
+  'gemini-3.1-pro-preview',
+  'gemini-3.1-flash-lite',
+  'gemini-2.5-flash-lite',
+]);
+
 const MODELS: Record<Provider, Array<{ id: string; label: string }>> = {
   gemini: [
-    { id: 'gemini-4-argon', label: 'Gemini 4 Argon' },
+    { id: 'gemini-4-carbon', label: 'Gemini 4 Carbon' },
+    { id: 'gemini-4-neon', label: 'Gemini 4 Neon' },
+    { id: 'gemini-4-hydrogen', label: 'Gemini 4 Hydrogen' },
     { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash' },
-    { id: 'gemini-3.5-flash', label: 'Gemini 3.5 Flash' },
-    { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash Lite' },
-    { id: 'gemini-3.1-pro-preview', label: 'Gemini 3.1 Pro Preview' },
-    { id: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash' },
   ],
   claude: [
-    { id: 'claude-opus-4-1', label: 'Claude Opus 4.1' },
-    { id: 'claude-sonnet-4-5', label: 'Claude Sonnet 4.5' },
-    { id: 'claude-haiku-4-5', label: 'Claude Haiku 4.5' },
-    { id: 'claude-3-5-sonnet-20241022', label: 'Claude 3.5 Sonnet' },
-    { id: 'claude-3-5-haiku-20241022', label: 'Claude 3.5 Haiku' },
+    { id: 'claude-fable-5-2', label: 'Claude Fable 5.2' },
+    { id: 'claude-opus-5-5', label: 'Claude Opus 5.5' },
+    { id: 'claude-sonnet-5-5', label: 'Claude Sonnet 5.5' },
+    { id: 'claude-haiku-5-5', label: 'Claude Haiku 5.5' },
   ],
 };
 const CUSTOM = '__custom__';
@@ -41,7 +49,9 @@ export function DeepEvalDialog({ onClose }: { onClose: () => void }) {
   const [files, setFiles] = useState<Record<Kind, Picked>>({ testcase: null, context: null });
   const [summary, setSummary] = useState('');
   const [provider, setProvider] = useState<Provider>(judgeModel.startsWith('claude') ? 'claude' : 'gemini');
-  const [model, setModel] = useState(judgeModel);
+  const [model, setModel] = useState(
+    RETIRED_GEMINI_MODELS.has(judgeModel) ? 'gemini-3.8-flash' : judgeModel,
+  );
   const [metrics, setMetrics] = useState<string[]>(['completeness', 'clarity', 'correctness', 'format']);
   const [threshold, setThreshold] = useState(0.5);
   const [running, setRunning] = useState(false);
@@ -89,20 +99,21 @@ export function DeepEvalDialog({ onClose }: { onClose: () => void }) {
   const toggle = (id: string) =>
     setMetrics((m) => (m.includes(id) ? m.filter((x) => x !== id) : [...m, id]));
 
+  const activeMetrics = metrics.filter((id) => {
+    const need = METRICS.find((m) => m.id === id)?.needs;
+    return !need || (need === 'summary' ? summary.trim() : files.context);
+  });
+
   const run = async () => {
-    const active = metrics.filter((id) => {
-      const need = METRICS.find((m) => m.id === id)?.needs;
-      return !need || (need === 'summary' ? summary.trim() : files.context);
-    });
     setRunning(true);
-    setProgress({ completed: 0, total: active.length, status: 'starting' });
+    setProgress({ completed: 0, total: activeMetrics.length, status: 'starting' });
     setError(null);
     setResult(null);
     try {
       setResult(await window.testforgeAI.deepEval.run({
         provider,
         model: model.trim(),
-        metrics: active,
+        metrics: activeMetrics,
         threshold,
         hasContext: !!files.context,
         summary: summary.trim(),
@@ -152,7 +163,7 @@ export function DeepEvalDialog({ onClose }: { onClose: () => void }) {
     </div>
   );
 
-  const canRun = env?.ok && files.testcase && metrics.length > 0 && model.trim() && !running;
+  const canRun = env?.ok && files.testcase && activeMetrics.length > 0 && model.trim() && !running;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60" role="dialog" aria-modal="true">

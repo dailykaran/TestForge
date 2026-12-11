@@ -389,18 +389,16 @@ export default function Settings() {
                 className="w-full appearance-none bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all"
               >
                 <optgroup label="Google - Verified Working">
-                  <option value="gemini-2.5-flash">Gemini 2.5 Flash ⭐ (Recommended)</option>
-                  <option value="gemini-3.5-flash">Gemini 3.5 Flash</option>
-                  <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash Lite</option>
                   <option value="gemini-3.8-flash">Gemini 3.8 Flash</option>
-                  <option value="gemini-3.1-pro-preview">Gemini 3.1 Pro Preview</option>
-                  <option value="gemini-3.1-flash-lite">Gemini 3.1 Flash Lite</option>
-                  <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash Lite</option>
-                  <option value="gemini-4-argon">Gemini 4 Argon</option>
+                  <option value="gemini-4-carbon">Gemini 4 Carbon</option>
+                  <option value="gemini-4-neon">Gemini 4 Neon</option>
+                  <option value="gemini-4-hydrogen">Gemini 4 Hydrogen</option>
                 </optgroup>
                 <optgroup label="Anthropic">
-                  <option value="claude-3-5-sonnet-20241022">Claude 3.5 Sonnet</option>
-                  <option value="claude-3-5-haiku-20241022">Claude 3.5 Haiku</option>
+                  <option value="claude-fable-5-2">Claude Fable 5.2</option>
+                  <option value="claude-opus-5-5">Claude Opus 5.5</option>
+                  <option value="claude-sonnet-5-5">Claude Sonnet 5.5</option>
+                  <option value="claude-haiku-5-5">Claude Haiku 5.5</option>
                 </optgroup>
               </select>
               <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-400">
@@ -416,15 +414,14 @@ export default function Settings() {
               onChange={(event) => setJudgeModelInput(event.target.value)}
               className="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
             >
-              <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
-              <option value="gemini-3.5-flash">Gemini 3.5 Flash</option>
-              <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash Lite</option>
               <option value="gemini-3.8-flash">Gemini 3.8 Flash</option>
-              <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash Lite</option>
-              <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
-              <option value="gemini-4-argon">Gemini 4 Argon</option>
-              <option value="claude-3-5-sonnet-20241022">Claude 3.5 Sonnet</option>
-              <option value="claude-3-5-haiku-20241022">Claude 3.5 Haiku</option>
+              <option value="gemini-4-carbon">Gemini 4 Carbon</option>
+              <option value="gemini-4-neon">Gemini 4 Neon</option>
+              <option value="gemini-4-hydrogen">Gemini 4 Hydrogen</option>
+              <option value="claude-fable-5-2">Claude Fable 5.2</option>
+              <option value="claude-opus-5-5">Claude Opus 5.5</option>
+              <option value="claude-sonnet-5-5">Claude Sonnet 5.5</option>
+              <option value="claude-haiku-5-5">Claude Haiku 5.5</option>
             </select>
           </div>
         </section>

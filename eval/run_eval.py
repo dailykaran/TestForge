@@ -54,6 +54,13 @@ def emit_progress(completed, total, metric=None, status="evaluating"):
     )
 
 
+def all_requested_metrics_passed(results, requested_count):
+    scored = [result for result in results if "score" in result]
+    return len(scored) == requested_count and bool(scored) and all(
+        result["passed"] for result in scored
+    )
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--file")
@@ -158,7 +165,7 @@ def main():
                 "model": args.model,
                 "results": results,
                 "overallScore": sum(r["score"] for r in scored) / len(scored) if scored else None,
-                "passed": bool(scored) and all(r["passed"] for r in scored),
+                "passed": all_requested_metrics_passed(results, len(requested)),
             }
         )
     )

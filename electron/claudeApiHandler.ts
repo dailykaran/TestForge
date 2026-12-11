@@ -25,13 +25,13 @@ function formatActionsToText(actions: ActionEvent[]): string {
  * Generates test cases using Claude API (called from main process)
  * @param actions - Array of recorded user actions
  * @param screenshots - Array of base64-encoded screenshot strings
- * @param modelName - Model to use (default: claude-3-5-sonnet-20241022)
+ * @param modelName - Model to use (default: claude-sonnet-5-5)
  * @returns Promise resolving to generated test cases as string
  */
 export async function generateTestCasesWithClaude(
   actions: ActionEvent[],
   screenshots: string[],
-  modelName: string = 'claude-3-5-sonnet-20241022',
+  modelName: string = 'claude-sonnet-5-5',
   contextPrompt?: string
 ): Promise<string> {
   try {

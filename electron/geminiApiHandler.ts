@@ -50,14 +50,14 @@ function logGeminiInteraction(
  * Generates test cases using Google's Gemini API (called from main process)
  * @param actions - Array of recorded user actions
  * @param screenshots - Array of base64-encoded screenshot strings
- * @param modelName - Model to use (default: gemini-2.5-flash)
+ * @param modelName - Model to use (default: gemini-3.8-flash)
  * @param promptMode - Prompt variant to use: 'detailed' for comprehensive, 'simple' for lightweight (default: 'detailed')
  * @returns Promise resolving to generated test cases as string
  */
 export async function generateTestCasesWithGemini(
   actions: ActionEvent[],
   screenshots: string[],
-  modelName: string = 'gemini-2.5-flash',
+  modelName: string = 'gemini-3.8-flash',
   promptMode: 'detailed' | 'simple' = 'detailed',
   contextPrompt?: string
 ): Promise<string> {

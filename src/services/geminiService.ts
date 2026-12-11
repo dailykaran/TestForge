@@ -24,14 +24,14 @@ function formatActionsToText(actions: ActionEvent[]): string {
  * @param actions - Array of recorded user actions
  * @param screenshots - Array of base64-encoded screenshot strings
  * @param apiKey - Google API key for authentication
- * @param modelName - Model to use (default: gemini-2.0-flash)
+ * @param modelName - Model to use (default: gemini-3.8-flash)
  * @returns Promise resolving to generated test cases as string
  */
 export async function generateTestCasesWithGemini(
   actions: ActionEvent[],
   screenshots: string[],
   apiKey: string,
-  modelName: string = 'gemini-3.1-flash-lite'
+  modelName: string = 'gemini-3.8-flash'
 ): Promise<string> {
   try {
     if (!apiKey?.trim()) {
