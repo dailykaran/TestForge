@@ -32,6 +32,7 @@ const MODELS: Record<Provider, Array<{ id: string; label: string }>> = {
     { id: 'gemini-4-carbon', label: 'Gemini 4 Carbon' },
     { id: 'gemini-4-neon', label: 'Gemini 4 Neon' },
     { id: 'gemini-4-hydrogen', label: 'Gemini 4 Hydrogen' },
+    { id: 'gemini-4-helium', label: 'Gemini 4 Helium' },
     { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash' },
   ],
   claude: [

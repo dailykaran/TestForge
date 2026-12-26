@@ -393,6 +393,7 @@ export default function Settings() {
                   <option value="gemini-4-carbon">Gemini 4 Carbon</option>
                   <option value="gemini-4-neon">Gemini 4 Neon</option>
                   <option value="gemini-4-hydrogen">Gemini 4 Hydrogen</option>
+                  <option value="gemini-4-helium">Gemini 4 Helium</option>
                 </optgroup>
                 <optgroup label="Anthropic">
                   <option value="claude-fable-5-2">Claude Fable 5.2</option>
@@ -418,6 +419,7 @@ export default function Settings() {
               <option value="gemini-4-carbon">Gemini 4 Carbon</option>
               <option value="gemini-4-neon">Gemini 4 Neon</option>
               <option value="gemini-4-hydrogen">Gemini 4 Hydrogen</option>
+              <option value="gemini-4-helium">Gemini 4 Helium</option>
               <option value="claude-fable-5-2">Claude Fable 5.2</option>
               <option value="claude-opus-5-5">Claude Opus 5.5</option>
               <option value="claude-sonnet-5-5">Claude Sonnet 5.5</option>
