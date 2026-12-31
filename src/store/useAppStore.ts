@@ -2,6 +2,24 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { ActionEvent } from '../types.ts';
 
+const RETIRED_GEMINI_MODELS = new Set([
+  'gemini-4-argon',
+  'gemini-2.0-flash',
+  'gemini-2.5-flash',
+  'gemini-3.5-flash',
+  'gemini-3.5-flash-lite',
+  'gemini-3.1-pro-preview',
+  'gemini-3.1-flash-lite',
+  'gemini-2.5-flash-lite',
+]);
+const RETIRED_CLAUDE_MODELS = new Set([
+  'claude-3-5-sonnet-20241022',
+  'claude-3-5-haiku-20241022',
+  'claude-opus-4-1',
+  'claude-sonnet-4-5',
+  'claude-haiku-4-5',
+]);
+
 interface AppState {
   isRecording: boolean;
   currentRoute: 'dashboard' | 'setup' | 'recording' | 'review' | 'settings';
@@ -38,8 +56,8 @@ export const useAppStore = create<AppState>()(
       actions: [],
       videoPath: null,
       selectedSourceId: null,
-      defaultModel: 'gemini-2.5-flash',
-      judgeModel: 'gemini-2.5-flash',
+      defaultModel: 'gemini-3.8-flash',
+      judgeModel: 'gemini-3.8-flash',
       useRag: false,
       generationStep: null,
       kbCount: 0,
@@ -66,6 +84,20 @@ export const useAppStore = create<AppState>()(
         judgeModel: state.judgeModel,
         useRag: state.useRag,
       }),
+      version: 2,
+      migrate: (persistedState) => {
+        const persisted = persistedState as Partial<AppState>;
+        const migrateModel = (model: string | undefined) => {
+          if (RETIRED_GEMINI_MODELS.has(model ?? '')) return 'gemini-3.8-flash';
+          if (RETIRED_CLAUDE_MODELS.has(model ?? '')) return 'claude-sonnet-5-5';
+          return model ?? 'gemini-3.8-flash';
+        };
+        return {
+          defaultModel: migrateModel(persisted.defaultModel),
+          judgeModel: migrateModel(persisted.judgeModel),
+          useRag: persisted.useRag ?? false,
+        };
+      },
     }
   )
 );

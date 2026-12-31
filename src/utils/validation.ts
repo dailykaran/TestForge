@@ -54,7 +54,7 @@ export async function validateGeminiApiKeyAtRuntime(
 
     // Make a minimal test request (just 1 token, negligible cost)
     await genAI.models.generateContent({
-      model: 'gemini-3.5-flash',
+      model: 'gemini-3.8-flash',
       contents: [
         {
           parts: [{ text: 'test' }],

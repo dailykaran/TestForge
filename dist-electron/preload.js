@@ -107,6 +107,18 @@ electron.contextBridge.exposeInMainWorld("testforgeAI", {
 	}),
 	getContextPromptInfo: () => electron.ipcRenderer.invoke("context-prompt:get"),
 	uploadContextPrompt: () => electron.ipcRenderer.invoke("context-prompt:upload"),
-	clearContextPrompt: () => electron.ipcRenderer.invoke("context-prompt:clear")
+	clearContextPrompt: () => electron.ipcRenderer.invoke("context-prompt:clear"),
+	deepEval: {
+		check: () => electron.ipcRenderer.invoke("deepeval:check"),
+		pickFile: (kind) => electron.ipcRenderer.invoke("deepeval:pick-file", kind),
+		clearFile: (kind) => electron.ipcRenderer.invoke("deepeval:clear-file", kind),
+		run: (req) => electron.ipcRenderer.invoke("deepeval:run", req),
+		onProgress: (callback) => {
+			const handler = (_event, progress) => callback(progress);
+			electron.ipcRenderer.on("deepeval:progress", handler);
+			return () => electron.ipcRenderer.removeListener("deepeval:progress", handler);
+		},
+		cancel: () => electron.ipcRenderer.invoke("deepeval:cancel")
+	}
 });
 //#endregion
